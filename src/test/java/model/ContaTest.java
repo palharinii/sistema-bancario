@@ -1,13 +1,15 @@
-package sistema_bancario.model;
+package model;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import sistema_bancario.model.Conta;
 
 import java.math.BigDecimal;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class ContaTest {
+
     private Conta conta;
 
     @BeforeEach

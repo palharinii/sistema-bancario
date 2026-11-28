@@ -1,9 +1,11 @@
 package sistema_bancario.service;
 
 import sistema_bancario.model.Conta;
+import sistema_bancario.model.Transacao;
 
 import java.math.BigDecimal;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -39,8 +41,14 @@ public class BancoService {
             throw new IllegalArgumentException("A conta de origem e a conta de destino devem ser diferentes.");
         }
 
-        contaOrigem.sacar(valor);
-        contaDestino.depositar(valor);
+        // O débito valida o valor e o saldo antes de alterar a conta de origem.
+        // O crédito registra a entrada correspondente no histórico da conta de destino.
+        contaOrigem.debitarTransferencia(valor, contaDestino.getId());
+        contaDestino.creditarTransferencia(valor, contaOrigem.getId());
+    }
+
+    public List<Transacao> consultarHistorico(long numero) {
+        return buscarConta(numero).getHistorico();
     }
 
     private Conta buscarConta(long numero) {

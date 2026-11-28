@@ -1,9 +1,12 @@
 package sistema_bancario;
 
 import sistema_bancario.model.Conta;
+import sistema_bancario.model.Transacao;
 import sistema_bancario.service.BancoService;
 
 import java.math.BigDecimal;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
 import java.util.Optional;
 import java.util.Scanner;
 
@@ -99,6 +102,38 @@ public class Main {
         }
     }
 
+    private static void consultarExtrato(Scanner scanner, BancoService bancoService) {
+        System.out.print("Número da conta: ");
+        String entradaNumero = scanner.nextLine().strip();
+
+        try {
+            long numero = Long.parseLong(entradaNumero);
+            List<Transacao> historico = bancoService.consultarHistorico(numero);
+            DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+
+            System.out.println();
+            System.out.println("================ EXTRATO BANCÁRIO ================");
+            System.out.println("Conta: " + numero);
+            if(historico.isEmpty()) {
+                System.out.println("Nenhuma movimentação registrada.");
+            } else {
+                for(Transacao transacao : historico) {
+                    System.out.println("Data: " + transacao.dataHora().format(formato));
+                    System.out.println("Operação: " + transacao.tipo());
+                    System.out.println("Descrição: " + transacao.descricao());
+                    System.out.println("Valor: R$ " + transacao.valor());
+                    System.out.println("Saldo após operação: R$ " + transacao.saldoAposOperacao());
+                    System.out.println("--------------------------------------------------");
+                }
+            }
+            System.out.println("==================================================");
+        } catch(NumberFormatException exception) {
+            System.out.println("Número da conta inválido. Informe um número inteiro.");
+        } catch(IllegalArgumentException exception) {
+            System.out.println("Não foi possível consultar o extrato: " + exception.getMessage());
+        }
+    }
+
     private static void exibirMenu() {
         System.out.println();
         System.out.println("====== BANK SYSTEM ======");
@@ -107,6 +142,7 @@ public class Main {
         System.out.println("3 - Depositar");
         System.out.println("4 - Sacar");
         System.out.println("5 - Transferir entre contas");
+        System.out.println("6 - Consultar extrato");
         System.out.println("0 - Sair");
         System.out.println("=========================");
     }
@@ -125,6 +161,7 @@ public class Main {
                     case "3" -> depositar(scanner, bancoService);
                     case "4" -> sacar(scanner, bancoService);
                     case "5" -> transferir(scanner, bancoService);
+                    case "6" -> consultarExtrato(scanner, bancoService);
                     case "0" -> {
                         executando = false;
                         System.out.println("Encerrando o Bank System. Até mais!");
