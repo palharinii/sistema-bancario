@@ -11,7 +11,6 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class TransacaoTest {
-
     @Test
     void deveCriarTransacaoComDadosValidos() {
         assertDoesNotThrow(() -> new Transacao(
@@ -63,5 +62,4 @@ class TransacaoTest {
                 LocalDateTime.now(), TipoTransacao.DEPOSITO,
                 new BigDecimal("10.00"), new BigDecimal("10.001"), "Depósito realizado"));
     }
-
 }

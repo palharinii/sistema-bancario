@@ -13,7 +13,6 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
 
 class BancoServiceTest {
-
     private BancoService bancoService;
 
     @BeforeEach
@@ -251,7 +250,6 @@ class BancoServiceTest {
         assertTrue(bancoService.consultarHistorico(destino.getId()).isEmpty());
     }
 
-
     @Test
     void naoDeveAceitarTransferenciaComMaisDeDuasCasasDecimais() {
         Conta origem = bancoService.criarConta("Ana");
@@ -283,5 +281,4 @@ class BancoServiceTest {
         assertEquals(new BigDecimal("35.00"), saida.saldoAposOperacao());
         assertEquals(new BigDecimal("15.00"), entrada.saldoAposOperacao());
     }
-
 }

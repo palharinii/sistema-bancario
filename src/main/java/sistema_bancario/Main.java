@@ -158,7 +158,7 @@ public class Main {
 
     private static void exibirMenu() {
         System.out.println();
-        System.out.println("====== BANK SYSTEM ======");
+        System.out.println("====== SISTEMA BANCÁRIO ======");
         System.out.println("1 - Criar conta");
         System.out.println("2 - Consultar conta");
         System.out.println("3 - Depositar");

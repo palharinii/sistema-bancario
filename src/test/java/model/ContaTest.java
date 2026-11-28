@@ -9,7 +9,6 @@ import java.math.BigDecimal;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ContaTest {
-
     private Conta conta;
 
     @BeforeEach
@@ -121,5 +120,4 @@ class ContaTest {
         conta.depositar(new BigDecimal("10.000"));
         assertEquals(new BigDecimal("10.000"), conta.getSaldo());
     }
-
 }
