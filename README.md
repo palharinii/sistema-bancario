@@ -1,8 +1,8 @@
 # Sistema Bancário
-Sistema bancário via CLI em Java; com contas, depósitos, saques, transferências e extrato.
+Sistema bancário via CLI em Java, com criação de contas, depósitos, saques, transferências e extrato.
 
 ## Funcionalidades
-- Criar conta (com número gerado automaticamente)
+- Criar conta (o id é gerado automaticamente)
 - Consultar dados da conta
 - Depositar e sacar
 - Transferir entre contas
