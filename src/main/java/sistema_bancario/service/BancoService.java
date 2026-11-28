@@ -34,7 +34,6 @@ public class BancoService {
     }
 
     private Conta buscarConta(long numero) {
-        return consultarConta(numero)
-                .orElseThrow(() -> new IllegalArgumentException("Conta não encontrada."));
+        return consultarConta(numero).orElseThrow(() -> new IllegalArgumentException("Conta não encontrada."));
     }
 }
