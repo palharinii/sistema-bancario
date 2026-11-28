@@ -17,7 +17,7 @@ public class Main {
         try {
             long numero = Long.parseLong(entrada);
             Optional<Conta> resultado = bancoService.consultarConta(numero);
-            if(resultado.isEmpty()) {
+            if (resultado.isEmpty()) {
                 System.out.println("Conta não encontrada.");
                 return;
             }
@@ -28,7 +28,7 @@ public class Main {
             System.out.println("Titular: " + conta.getTitular());
             System.out.println("Saldo: " + conta.getSaldo());
             System.out.println("============================");
-        } catch(NumberFormatException exception) {
+        } catch (NumberFormatException exception) {
             System.out.println("Número da conta inválido. Informe um número inteiro.");
         }
     }
@@ -42,7 +42,7 @@ public class Main {
             System.out.println("Número da conta: " + conta.getId());
             System.out.println("Titular: " + conta.getTitular());
             System.out.println("Saldo inicial: " + conta.getSaldo());
-        } catch(IllegalArgumentException exception) {
+        } catch (IllegalArgumentException exception) {
             System.out.println("Não foi possível criar a conta: " + exception.getMessage());
         }
     }
@@ -50,16 +50,16 @@ public class Main {
     private static void depositar(Scanner scanner, BancoService bancoService) {
         System.out.print("Número da conta: ");
         String entradaNumero = scanner.nextLine().strip();
-        System.out.print("Valor do depósito (use ponto para casas decimais): ");
+        System.out.print("Valor do depósito (use ponto e até duas casas decimais): ");
         String entradaValor = scanner.nextLine().strip();
         try {
             long numero = Long.parseLong(entradaNumero);
             BigDecimal valor = new BigDecimal(entradaValor);
             bancoService.depositar(numero, valor);
             System.out.println("Depósito realizado com sucesso.");
-        } catch(NumberFormatException exception) {
+        } catch (NumberFormatException exception) {
             System.out.println("Entrada inválida. Informe um número de conta inteiro e um valor válido.");
-        } catch(IllegalArgumentException | IllegalStateException exception) {
+        } catch (IllegalArgumentException | IllegalStateException exception) {
             System.out.println("Não foi possível realizar o depósito: " + exception.getMessage());
         }
     }
@@ -67,16 +67,16 @@ public class Main {
     private static void sacar(Scanner scanner, BancoService bancoService) {
         System.out.print("Número da conta: ");
         String entradaNumero = scanner.nextLine().strip();
-        System.out.print("Valor do saque (use ponto para casas decimais): ");
+        System.out.print("Valor do saque (use ponto e até duas casas decimais): ");
         String entradaValor = scanner.nextLine().strip();
         try {
             long numero = Long.parseLong(entradaNumero);
             BigDecimal valor = new BigDecimal(entradaValor);
             bancoService.sacar(numero, valor);
             System.out.println("Saque realizado com sucesso.");
-        } catch(NumberFormatException exception) {
+        } catch (NumberFormatException exception) {
             System.out.println("Entrada inválida. Informe um número de conta inteiro e um valor válido.");
-        } catch(IllegalArgumentException | IllegalStateException exception) {
+        } catch (IllegalArgumentException | IllegalStateException exception) {
             System.out.println("Não foi possível realizar o saque: " + exception.getMessage());
         }
     }
@@ -86,7 +86,7 @@ public class Main {
         String entradaOrigem = scanner.nextLine().strip();
         System.out.print("Número da conta de destino: ");
         String entradaDestino = scanner.nextLine().strip();
-        System.out.print("Valor da transferência (use ponto para casas decimais): ");
+        System.out.print("Valor da transferência (use ponto e até duas casas decimais): ");
         String entradaValor = scanner.nextLine().strip();
 
         try {
@@ -95,12 +95,13 @@ public class Main {
             BigDecimal valor = new BigDecimal(entradaValor);
             bancoService.transferir(numeroOrigem, numeroDestino, valor);
             System.out.println("Transferência realizada com sucesso.");
-        } catch(NumberFormatException exception) {
+        } catch (NumberFormatException exception) {
             System.out.println("Entrada inválida. Informe números de conta inteiros e um valor válido.");
-        } catch(IllegalArgumentException | IllegalStateException exception) {
+        } catch (IllegalArgumentException | IllegalStateException exception) {
             System.out.println("Não foi possível realizar a transferência: " + exception.getMessage());
         }
     }
+
 
     private static void consultarExtrato(Scanner scanner, BancoService bancoService) {
         System.out.print("Número da conta: ");
@@ -114,10 +115,10 @@ public class Main {
             System.out.println();
             System.out.println("================ EXTRATO BANCÁRIO ================");
             System.out.println("Conta: " + numero);
-            if(historico.isEmpty()) {
+            if (historico.isEmpty()) {
                 System.out.println("Nenhuma movimentação registrada.");
             } else {
-                for(Transacao transacao : historico) {
+                for (Transacao transacao : historico) {
                     System.out.println("Data: " + transacao.dataHora().format(formato));
                     System.out.println("Operação: " + transacao.tipo());
                     System.out.println("Descrição: " + transacao.descricao());
@@ -127,9 +128,9 @@ public class Main {
                 }
             }
             System.out.println("==================================================");
-        } catch(NumberFormatException exception) {
+        } catch (NumberFormatException exception) {
             System.out.println("Número da conta inválido. Informe um número inteiro.");
-        } catch(IllegalArgumentException exception) {
+        } catch (IllegalArgumentException exception) {
             System.out.println("Não foi possível consultar o extrato: " + exception.getMessage());
         }
     }
@@ -149,13 +150,13 @@ public class Main {
 
     public static void main(String[] args) {
         BancoService bancoService = new BancoService();
-        try(Scanner scanner = new Scanner(System.in)) {
+        try (Scanner scanner = new Scanner(System.in)) {
             boolean executando = true;
-            while(executando) {
+            while (executando) {
                 exibirMenu();
                 System.out.print("Escolha uma opção: ");
                 String opcao = scanner.nextLine().strip();
-                switch(opcao) {
+                switch (opcao) {
                     case "1" -> criarConta(scanner, bancoService);
                     case "2" -> consultarConta(scanner, bancoService);
                     case "3" -> depositar(scanner, bancoService);

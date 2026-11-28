@@ -210,4 +210,78 @@ class BancoServiceTest {
                 () -> bancoService.consultarHistorico(999));
     }
 
+    @Test
+    void deveRetornarOptionalVazioParaNumeroDeContaInvalido() {
+        assertTrue(bancoService.consultarConta(0).isEmpty());
+        assertTrue(bancoService.consultarConta(-1).isEmpty());
+    }
+
+    @Test
+    void criacaoInvalidaNaoDeveConsumirIdentificador() {
+        assertThrows(IllegalArgumentException.class,
+                () -> bancoService.criarConta("   "));
+
+        Conta conta = bancoService.criarConta("Ana");
+        assertEquals(1, conta.getId());
+    }
+
+    @Test
+    void naoDeveAlterarSaldoNemHistoricoQuandoDepositoFalha() {
+        Conta conta = bancoService.criarConta("Ana");
+
+        assertThrows(IllegalArgumentException.class,
+                () -> bancoService.depositar(conta.getId(), new BigDecimal("-5.00")));
+
+        assertEquals(BigDecimal.ZERO, conta.getSaldo());
+        assertTrue(bancoService.consultarHistorico(conta.getId()).isEmpty());
+    }
+
+    @Test
+    void transferenciaInvalidaNaoDeveAlterarSaldosNemHistoricos() {
+        Conta origem = bancoService.criarConta("Ana");
+        Conta destino = bancoService.criarConta("Carlos");
+        bancoService.depositar(origem.getId(), new BigDecimal("25.00"));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> bancoService.transferir(origem.getId(), destino.getId(), null));
+
+        assertEquals(new BigDecimal("25.00"), origem.getSaldo());
+        assertEquals(BigDecimal.ZERO, destino.getSaldo());
+        assertEquals(1, bancoService.consultarHistorico(origem.getId()).size());
+        assertTrue(bancoService.consultarHistorico(destino.getId()).isEmpty());
+    }
+
+
+    @Test
+    void naoDeveAceitarTransferenciaComMaisDeDuasCasasDecimais() {
+        Conta origem = bancoService.criarConta("Ana");
+        Conta destino = bancoService.criarConta("Carlos");
+        bancoService.depositar(origem.getId(), new BigDecimal("50.00"));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> bancoService.transferir(origem.getId(), destino.getId(), new BigDecimal("10.001")));
+
+        assertEquals(new BigDecimal("50.00"), origem.getSaldo());
+        assertEquals(BigDecimal.ZERO, destino.getSaldo());
+        assertEquals(1, bancoService.consultarHistorico(origem.getId()).size());
+        assertTrue(bancoService.consultarHistorico(destino.getId()).isEmpty());
+    }
+
+    @Test
+    void preparacaoDaTransferenciaNaoDeveAlterarSaldosNemHistoricos() {
+        Conta origem = bancoService.criarConta("Ana");
+        Conta destino = bancoService.criarConta("Carlos");
+        bancoService.depositar(origem.getId(), new BigDecimal("50.00"));
+
+        Transacao saida = origem.prepararTransferenciaEnviada(new BigDecimal("15.00"), destino.getId());
+        Transacao entrada = destino.prepararTransferenciaRecebida(new BigDecimal("15.00"), origem.getId());
+
+        assertEquals(new BigDecimal("50.00"), origem.getSaldo());
+        assertEquals(BigDecimal.ZERO, destino.getSaldo());
+        assertEquals(1, origem.getHistorico().size());
+        assertTrue(destino.getHistorico().isEmpty());
+        assertEquals(new BigDecimal("35.00"), saida.saldoAposOperacao());
+        assertEquals(new BigDecimal("15.00"), entrada.saldoAposOperacao());
+    }
+
 }

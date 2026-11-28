@@ -21,7 +21,7 @@ public class BancoService {
     }
 
     public Optional<Conta> consultarConta(long numero) {
-        if(numero <= 0) return Optional.empty();
+        if (numero <= 0) return Optional.empty();
         return Optional.ofNullable(contas.get(numero));
     }
 
@@ -37,14 +37,26 @@ public class BancoService {
         Conta contaOrigem = buscarConta(numeroOrigem);
         Conta contaDestino = buscarConta(numeroDestino);
 
-        if(contaOrigem.equals(contaDestino)) {
+        if (contaOrigem.equals(contaDestino)) {
             throw new IllegalArgumentException("A conta de origem e a conta de destino devem ser diferentes.");
         }
 
-        // O débito valida o valor e o saldo antes de alterar a conta de origem.
-        // O crédito registra a entrada correspondente no histórico da conta de destino.
-        contaOrigem.debitarTransferencia(valor, contaDestino.getId());
-        contaDestino.creditarTransferencia(valor, contaOrigem.getId());
+        // Prepara os dois lançamentos antes de alterar qualquer conta.
+        Transacao saida = contaOrigem.prepararTransferenciaEnviada(valor, contaDestino.getId());
+        Transacao entrada = contaDestino.prepararTransferenciaRecebida(valor, contaOrigem.getId());
+        BigDecimal saldoOrigemAnterior = contaOrigem.getSaldo();
+
+        boolean saidaEfetivada = false;
+        try {
+            contaOrigem.efetivarTransferencia(saida);
+            saidaEfetivada = true;
+            contaDestino.efetivarTransferencia(entrada);
+        } catch (RuntimeException | Error falha) {
+            if (saidaEfetivada) {
+                contaOrigem.reverterTransferencia(saida, saldoOrigemAnterior);
+            }
+            throw falha;
+        }
     }
 
     public List<Transacao> consultarHistorico(long numero) {
