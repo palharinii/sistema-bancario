@@ -18,15 +18,18 @@ public record Transacao(
         Objects.requireNonNull(saldoAposOperacao, "O saldo após a operação deve ser informado.");
         Objects.requireNonNull(descricao, "A descrição da transação deve ser informada.");
 
-        if (valor.compareTo(BigDecimal.ZERO) <= 0) {
+        if(valor.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("O valor da transação deve ser maior do que zero.");
         }
-        if (saldoAposOperacao.compareTo(BigDecimal.ZERO) < 0) {
+
+        if(saldoAposOperacao.compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException("O saldo após a operação não pode ser negativo.");
         }
+
         ValidacaoMonetaria.validarDuasCasasDecimais(valor, "O valor da transação");
         ValidacaoMonetaria.validarDuasCasasDecimais(saldoAposOperacao, "O saldo após a operação");
-        if (descricao.isBlank()) {
+
+        if(descricao.isBlank()) {
             throw new IllegalArgumentException("A descrição da transação não pode estar vazia.");
         }
     }

@@ -2,27 +2,40 @@ package sistema_bancario.service;
 
 import sistema_bancario.model.Conta;
 import sistema_bancario.model.Transacao;
+import sistema_bancario.repository.ContaRepository;
+import sistema_bancario.repository.InMemoryContaRepository;
 
 import java.math.BigDecimal;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 
 public class BancoService {
-    private final Map<Long, Conta> contas = new HashMap<>();
-    private long id = 1;
+    private final ContaRepository contaRepository;
+    private long proximoId = 1;
+
+    /** Cria o serviço com o repositório em memória padrão. */
+    public BancoService() {
+        this(new InMemoryContaRepository());
+    }
+
+    /** Permite fornecer outra implementação do repositório. */
+    public BancoService(ContaRepository contaRepository) {
+        if (contaRepository == null) {
+            throw new IllegalArgumentException("O repositório de contas deve ser informado.");
+        }
+        this.contaRepository = contaRepository;
+    }
 
     public Conta criarConta(String titular) {
-        Conta conta = new Conta(id, titular);
-        contas.put(id, conta);
-        id++;
+        Conta conta = new Conta(proximoId, titular);
+        contaRepository.salvar(conta);
+        proximoId++;
         return conta;
     }
 
     public Optional<Conta> consultarConta(long numero) {
         if (numero <= 0) return Optional.empty();
-        return Optional.ofNullable(contas.get(numero));
+        return contaRepository.buscarPorId(numero);
     }
 
     public void depositar(long numero, BigDecimal valor) {
