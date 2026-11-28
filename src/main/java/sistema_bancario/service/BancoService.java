@@ -15,13 +15,11 @@ public class BancoService {
         Conta conta = new Conta(id, titular);
         contas.put(id, conta);
         id++;
-
         return conta;
     }
 
     public Optional<Conta> consultarConta(long numero) {
         if(numero <= 0) return Optional.empty();
-
         return Optional.ofNullable(contas.get(numero));
     }
 
@@ -33,7 +31,20 @@ public class BancoService {
         buscarConta(numero).sacar(valor);
     }
 
+    public void transferir(long numeroOrigem, long numeroDestino, BigDecimal valor) {
+        Conta contaOrigem = buscarConta(numeroOrigem);
+        Conta contaDestino = buscarConta(numeroDestino);
+
+        if(contaOrigem.equals(contaDestino)) {
+            throw new IllegalArgumentException("A conta de origem e a conta de destino devem ser diferentes.");
+        }
+
+        contaOrigem.sacar(valor);
+        contaDestino.depositar(valor);
+    }
+
     private Conta buscarConta(long numero) {
-        return consultarConta(numero).orElseThrow(() -> new IllegalArgumentException("Conta não encontrada."));
+        return consultarConta(numero)
+                .orElseThrow(() -> new IllegalArgumentException("Conta não encontrada."));
     }
 }

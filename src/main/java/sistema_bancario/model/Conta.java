@@ -11,7 +11,6 @@ public class Conta {
     public Conta(long id, String titular) {
         if(id <= 0) throw new IllegalArgumentException("O id da conta deve ser maior do que 0.");
         if(titular == null || titular.isBlank()) throw new IllegalArgumentException("O titular deve ser informado.");
-
         this.id = id;
         this.titular = titular.strip();
         this.saldo = BigDecimal.ZERO;
@@ -36,11 +35,9 @@ public class Conta {
 
     public void sacar(BigDecimal valor) {
         validarValor(valor);
-
         if(saldo.compareTo(valor) < 0) {
             throw new IllegalStateException("Saldo insuficiente para realizar o saque.");
         }
-
         saldo = saldo.subtract(valor);
     }
 
@@ -55,7 +52,6 @@ public class Conta {
     public boolean equals(Object objeto) {
         if(this == objeto) return true;
         if(!(objeto instanceof Conta outraConta)) return false;
-
         return id == outraConta.id;
     }
 
