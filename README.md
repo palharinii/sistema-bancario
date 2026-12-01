@@ -1,8 +1,8 @@
 # Sistema Bancário
-Sistema bancário via CLI em Java, com criação de contas, depósitos, saques, transferências e extrato.
+Sistema bancário via CLI em Java. Dá para criar contas, depositar, sacar, transferir e verificar o extrato da conta.
 
 ## Funcionalidades
-- Criar conta (o id é gerado automaticamente)
+- Criar conta
 - Consultar dados da conta
 - Depositar e sacar
 - Transferir entre contas
@@ -13,7 +13,7 @@ Sistema bancário via CLI em Java, com criação de contas, depósitos, saques, 
 - `BigDecimal` para todos os valores monetários
 - Sem bibliotecas externas
 
-## Como executar
+## Como rodar
 ```bash
 javac sistema_bancario/*.java sistema_bancario/*/*.java
 java sistema_bancario.Main
@@ -36,10 +36,10 @@ Menu do programa:
 1 - Criar conta
 ...
 Escolha uma opção: 1
-Nome do titular: Maria
+Nome do titular: Palharini
 Conta criada com sucesso!
 Número da conta: 1
-Titular: Maria
+Titular: Palharini
 Saldo inicial: 0
 
 Escolha uma opção: 3
